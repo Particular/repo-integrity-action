@@ -18,7 +18,7 @@ public class TestSetup
     static Dictionary<string, IgnoreRule[]> ignoreRules = new(StringComparer.OrdinalIgnoreCase);
 
     [OneTimeSetUp]
-    public void SetupRootDirectories()
+    public static void SetupRootDirectories()
     {
         var currentDirectory = TestContext.CurrentContext.TestDirectory;
         ActionRootPath = Path.GetFullPath(Path.Combine(currentDirectory, "..", "..", "..", "..", ".."));
@@ -69,7 +69,7 @@ public class TestSetup
     }
 
     [OneTimeTearDown]
-    public void OneTimeTearDown()
+    public static void OneTimeTearDown()
     {
         WarningReporter.SaveReport();
     }
